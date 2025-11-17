@@ -31,12 +31,11 @@ public class RegistroEmpleado {
             
             fecha = empleado.getFechaInicioContrato();
             
-            String query = "INSERT INTO empleado(idEmpleado,nombre,cargo,fechaInicioContrato)VALUES(?,?,?,?)";
+            String query = "INSERT INTO empleado(nombre,cargo,fechaInicioContrato)VALUES(?,?,?)";
             PreparedStatement stmt = cnx.prepareStatement(query);
-            stmt.setInt(1, empleado.getIdEmpleado());
-            stmt.setString(2, empleado.getNombre());
-            stmt.setString(3, empleado.getCargo());
-            stmt.setDate(4, new java.sql.Date(fecha.getTime()));
+            stmt.setString(1, empleado.getNombre());
+            stmt.setString(2, empleado.getCargo());
+            stmt.setDate(3, new java.sql.Date(fecha.getTime()));
             
             
             stmt.executeUpdate();
