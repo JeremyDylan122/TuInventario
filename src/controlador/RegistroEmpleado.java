@@ -138,7 +138,7 @@ public class RegistroEmpleado {
          
          
     
-    public Empleado buscarPorId(int idEmpleado)
+    public Empleado buscarPorIdEmpleado(int idEmpleado)
     {
         Empleado empleado = new Empleado();
         

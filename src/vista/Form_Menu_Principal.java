@@ -8,6 +8,7 @@ package vista;
  *
  * @author Jeremy
  */
+
 public class Form_Menu_Principal extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Form_Menu_Principal.class.getName());
@@ -36,6 +37,7 @@ public class Form_Menu_Principal extends javax.swing.JFrame {
         jPanel4 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jcmb_Eleccion = new javax.swing.JComboBox<>();
+        jbtn_Ingresar = new javax.swing.JButton();
 
         jLabel1.setText("jLabel1");
 
@@ -93,10 +95,17 @@ public class Form_Menu_Principal extends javax.swing.JFrame {
         jPanel2.setBackground(new java.awt.Color(255, 51, 51));
         jPanel2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        jcmb_Eleccion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jcmb_Eleccion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Empleado", "Insumo", "Producto" }));
         jcmb_Eleccion.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jcmb_EleccionActionPerformed(evt);
+            }
+        });
+
+        jbtn_Ingresar.setText("Ingresar");
+        jbtn_Ingresar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jbtn_IngresarActionPerformed(evt);
             }
         });
 
@@ -105,16 +114,20 @@ public class Form_Menu_Principal extends javax.swing.JFrame {
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(185, 185, 185)
+                .addGap(68, 68, 68)
                 .addComponent(jcmb_Eleccion, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(116, 116, 116)
+                .addComponent(jbtn_Ingresar)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(76, 76, 76)
-                .addComponent(jcmb_Eleccion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(77, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addContainerGap(79, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jcmb_Eleccion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jbtn_Ingresar))
+                .addGap(73, 73, 73))
         );
 
         jcmb_Eleccion.getAccessibleContext().setAccessibleName("");
@@ -143,6 +156,23 @@ public class Form_Menu_Principal extends javax.swing.JFrame {
     private void jcmb_EleccionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcmb_EleccionActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jcmb_EleccionActionPerformed
+
+    private void jbtn_IngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbtn_IngresarActionPerformed
+        String opcion = (String)
+        jcmb_Eleccion.getSelectedItem();
+
+                switch (opcion) {
+                    case "Empleado":
+                        new Form_Empleado().setVisible(true);
+                        break;
+                    case "Insumo":
+                        new Form_Insumo().setVisible(true);
+                        break;
+                    case "Producto":
+                        new Form_Producto().setVisible(true);
+                        break;
+        }
+    }//GEN-LAST:event_jbtn_IngresarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -177,6 +207,7 @@ public class Form_Menu_Principal extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JButton jbtn_Ingresar;
     private javax.swing.JComboBox<String> jcmb_Eleccion;
     // End of variables declaration//GEN-END:variables
 }
